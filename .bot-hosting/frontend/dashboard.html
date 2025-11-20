@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Hosting - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Bot Hosting</h2>
+      <button onclick="window.location.href='dashboard.html'">Tableau de bord</button>
+      <button onclick="window.location.href='bot_detail.html'">Créer un bot</button>
+      <button class="secondary" onclick="logout()">Se déconnecter</button>
+    </div>
+    <div class="main">
+      <div class="top-bar">
+        <h1>Mes Bots</h1>
+        <button class="primary" onclick="window.location.href='bot_detail.html'">+ Nouveau bot</button>
+      </div>
+      <div id="bot-list" class="card-grid"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    ensureAuthenticated();
+    loadBots();
+  </script>
+</body>
+</html>
