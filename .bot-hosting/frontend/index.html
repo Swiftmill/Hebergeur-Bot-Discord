@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Hosting - Connexion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="form-container">
+    <h1 id="form-title">Connexion</h1>
+    <form id="auth-form">
+      <label for="username">Nom d'utilisateur</label>
+      <input type="text" id="username" required />
+
+      <label for="email" id="email-label" style="display:none;">Email</label>
+      <input type="email" id="email" style="display:none;" />
+
+      <label for="password">Mot de passe</label>
+      <input type="password" id="password" required />
+
+      <button type="submit" class="submit" id="submit-btn">Se connecter</button>
+    </form>
+    <a href="#" class="small-link" id="toggle-link">Pas de compte ? S'inscrire</a>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bot Hosting - Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Bot Hosting</h2>
+      <button onclick="window.location.href='dashboard.html'">Tableau de bord</button>
+      <button onclick="window.location.href='bot_detail.html'">Créer un bot</button>
+      <button class="secondary" onclick="logout()">Se déconnecter</button>
+    </div>
+    <div class="main">
+      <div class="top-bar">
+        <h1 id="page-title">Créer / Modifier</h1>
+        <div class="actions" id="bot-actions" style="display:none;">
+          <button class="primary" onclick="startBot()">Démarrer</button>
+          <button class="secondary" onclick="stopBot()">Arrêter</button>
+          <button onclick="restartBot()">Redémarrer</button>
+        </div>
+      </div>
+      <form id="bot-form">
+        <label>Nom du bot</label>
+        <input type="text" id="name" required />
+
+        <label>Langage</label>
+        <select id="language">
+          <option value="python">Python</option>
+          <option value="node">Node</option>
+        </select>
+
+        <label>Entrypoint (ex: bot.py)</label>
+        <input type="text" id="entrypoint" required />
+
+        <label>Dossier du bot</label>
+        <input type="text" id="working_dir" required />
+
+        <label>Token Discord (stocké dans .env)</label>
+        <input type="text" id="token" />
+
+        <button type="submit" class="submit">Enregistrer</button>
+      </form>
+
+      <div id="log-section" style="margin-top:24px; display:none;">
+        <div class="top-bar">
+          <h2>Logs</h2>
+          <button onclick="loadLogs()">Rafraîchir les logs</button>
+        </div>
+        <textarea id="log-box" class="log-box" readonly></textarea>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    ensureAuthenticated();
+    initBotDetail();
+  </script>
+</body>
+</html>
